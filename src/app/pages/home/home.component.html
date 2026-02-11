@@ -1,0 +1,145 @@
+<div class="home-container fade-in">
+  
+  <header class="top-header">
+    <div class="brand">
+      <i class="fas fa-layer-group"></i> VIETTOUR ANALYTICS
+    </div>
+    
+    <div class="auth-section">
+      <div class="user-profile" *ngIf="currentUser$ | async as user; else loginBtn" (click)="toggleUserMenu()">
+        <div class="avatar-ring">
+          <img [src]="'https://ui-avatars.com/api/?name=' + user.fullName + '&background=random'" alt="Avatar">
+        </div>
+        <div class="user-info">
+          <span class="name">{{ user.fullName }}</span>
+          <span class="role">{{ user.role | uppercase }}</span>
+        </div>
+        <i class="fas fa-chevron-down arrow" [class.rotate]="showUserMenu"></i>
+
+        <div class="dropdown-menu fade-in" *ngIf="showUserMenu">
+          <a class="menu-item"><i class="fas fa-user-cog"></i> Hồ sơ cá nhân</a>
+          <div class="divider"></div>
+          <a class="menu-item logout" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+          </a>
+        </div>
+      </div>
+
+      <ng-template #loginBtn>
+        <button class="btn-login-fancy" (click)="openLogin()">
+          <span>Đăng nhập hệ thống</span>
+          <div class="icon-box">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </button>
+      </ng-template>
+    </div>
+  </header>
+
+  <app-login-modal 
+    *ngIf="showLoginModal" 
+    (closeLogin)="closeLogin()" 
+    (loginSuccess)="onLoginSuccess()">
+  </app-login-modal>
+
+  <section class="hero-section">
+    <div class="tech-badge system-badge">
+      <i class="fas fa-satellite-dish"></i> INTELLIGENCE HUB
+    </div>
+    
+    <h1 class="hero-title">
+      VietTour <span class="highlight">Analytics Platform</span>
+    </h1>
+    
+    <p class="hero-description">
+      Nền tảng phân tích dữ liệu du lịch quốc gia. 
+      Tích hợp <span class="code-highlight">AI Forecast</span> & <span class="code-highlight">Big Data</span> để cung cấp cái nhìn chiến lược.
+    </p>
+
+    <div class="portal-grid">
+      <div class="portal-card" *ngFor="let card of portalCards" [routerLink]="card.route">
+        <i [class]="card.icon" [style.color]="card.iconColor"></i>
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="eco-section">
+    <div class="eco-container">
+      
+      <div class="eco-ribbon">
+        <div class="ribbon-title">HỆ SINH THÁI DỮ LIỆU (DATA ECOSYSTEM)</div>
+        <div class="ribbon-items">
+          <div class="ribbon-item" *ngFor="let item of ecoMetrics">
+            <span class="status-indicator pulse" [style.background]="item.color"></span>
+            <span class="ribbon-label">{{ item.label }}:</span>
+            <span class="ribbon-value">{{ item.value }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="eco-grid">
+        
+        <div class="eco-card glass">
+          <div class="card-top">
+            <div class="card-label">LƯỢNG KHÁCH TOÀN QUỐC</div>
+            <div class="card-icon"><i class="fas fa-users"></i></div>
+          </div>
+          <div class="card-main">
+            <div class="big-number">{{ analyticsData.totalVisitors | number }}</div>
+            <div class="sub-text">
+              Dự báo tháng tới: <span class="highlight-text">{{ analyticsData.forecastNextMonth | number }} ↗</span>
+            </div>
+          </div>
+          <div class="sparkline-container">
+            <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="wave-svg">
+              <path d="M0,100 C150,200 350,0 500,100 L500,00 L0,0 Z" style="stroke: none; fill: rgba(37, 99, 235, 0.1);"></path>
+              <path d="M0,100 C150,200 350,0 500,100" style="stroke: #3b82f6; fill: none; stroke-width: 3;"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="eco-card glass">
+          <div class="card-top">
+            <div class="card-label">THỊ TRƯỜNG QUỐC TẾ</div>
+            <div class="card-icon"><i class="fas fa-globe-asia"></i></div>
+          </div>
+          <div class="card-main">
+            <div class="big-number">6.8M <span class="unit">lượt</span></div>
+            <div class="market-list">
+              <div class="market-row" *ngFor="let m of topMarkets">
+                <div class="market-info">
+                  <span class="flag">{{ m.flag }}</span> {{ m.country }}
+                </div>
+                <div class="market-bar-bg">
+                  <div class="market-bar-fill" [style.width.%]="m.percent" [style.background]="m.color"></div>
+                </div>
+                <div class="market-percent">{{ m.percent }}%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eco-card glass highlight-card">
+          <div class="card-bg-image" [style.backgroundImage]="'url(' + trendingDest.image + ')'"></div>
+          <div class="overlay"></div>
+          <div class="card-top">
+            <div class="card-label text-white">TÂM ĐIỂM TĂNG TRƯỞNG</div>
+            <div class="card-icon text-white"><i class="fas fa-fire"></i></div>
+          </div>
+          <div class="card-main relative">
+            <div class="trend-badge">Top #{{ trendingDest.rank }} Trending</div>
+            <div class="big-number text-white">{{ trendingDest.name }}</div>
+            <div class="growth-box">
+              <i class="fas fa-arrow-up"></i> {{ trendingDest.growth }}% 
+              <span class="period">tìm kiếm tuần qua</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>

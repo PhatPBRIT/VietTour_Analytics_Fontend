@@ -1,0 +1,93 @@
+<div class="tech-container fade-in">
+  <div class="tech-header">
+    <div class="header-content">
+      <h2 class="page-title">
+        <span class="icon-box"><i class="fas fa-chart-network"></i></span>
+        ANALYTICS DATACENTER
+      </h2>
+      <p class="sub-title">HỆ THỐNG PHÂN TÍCH DỮ LIỆU DU LỊCH QUỐC GIA</p>
+    </div>
+    <div class="tech-decoration">
+      <span class="dec-line"></span>
+      <span class="dec-dot"></span>
+    </div>
+  </div>
+
+  <div class="control-panel">
+    <div class="panel-label">THAM SỐ ĐẦU VÀO</div>
+    <div class="input-group-tech">
+      <div class="input-wrapper">
+        <label>NĂM TÀI CHÍNH</label>
+        <input
+          type="number"
+          [(ngModel)]="year"
+          placeholder="YYYY"
+          class="tech-input"
+        />
+      </div>
+      
+      <button (click)="load()" 
+              class="btn-tech" 
+              [class.processing]="loading">
+        <span>TRUY XUẤT DỮ LIỆU</span>
+      </button>
+
+      <button (click)="exportExcel()" 
+              class="btn-tech" 
+              style="margin-left: 10px; background: #10b981; border-color: #059669;">
+        <span><i class="fas fa-file-excel"></i> XUẤT EXCEL</span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="data-grid-container">
+    <div class="grid-overlay" *ngIf="loading"></div>
+    
+    <table class="tech-table">
+      <thead>
+        <tr>
+          <th width="5%">NO.</th>
+          <th width="25%">KHU VỰC / TỈNH THÀNH</th>
+          <th width="20%">PHÂN VÙNG</th>
+          <th width="30%">TĂNG TRƯỞNG</th>
+          <th width="20%" class="text-right">LƯỢT KHÁCH</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (d of data; track $index) {
+          <tr>
+            <td class="index-col">#{{ $index + 1 < 10 ? '0' + ($index + 1) : $index + 1 }}</td>
+            <td class="primary-col">
+              <span class="location-name">{{ d.provinceName || d.ProvinceName || d.Province }}</span>
+            </td>
+            <td class="region-col">
+              <span class="badge-tech">{{ d.region || d.Region }}</span>
+            </td>
+            <td class="chart-col">
+              <div class="progress-wrapper">
+                <div class="tech-progress-bar" 
+                     [style.width.%]="getPercentage(d.totalVisitors || d.TotalVisitors || d.visitors || d.Total)">
+                </div>
+              </div>
+            </td>
+            <td class="text-right number-tech">
+              {{ (d.totalVisitors || d.TotalVisitors || d.visitors || d.Total || 0) | number:'1.0-0' }}
+            </td>
+          </tr>
+        }
+
+        @if (!data || data.length === 0) {
+          <tr class="empty-state">
+            <td colspan="5">
+              <div class="no-data-content">
+                <i class="fas fa-database"></i>
+                <span>KHÔNG CÓ DỮ LIỆU HIỂN THỊ</span>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

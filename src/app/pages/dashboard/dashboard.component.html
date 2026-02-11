@@ -1,0 +1,208 @@
+<div class="dashboard-container fade-in" id="dashboard-content">
+  
+  <div class="loader-overlay" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Đang tải dữ liệu...</p>
+  </div>
+  
+  <section class="dashboard-header">
+    <div class="header-content">
+      <div class="header-info">
+        <h1 class="dashboard-title">
+          Monitoring Dashboard
+          <select class="year-select" [(ngModel)]="year" (change)="onYearChange()">
+            <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+          </select>
+        </h1>
+        <p class="dashboard-subtitle">
+          Theo dõi và phân tích dữ liệu du lịch thời gian thực
+        </p>
+      </div>
+      
+      <div class="header-actions">
+        <div class="auth-section" *ngIf="!isAuthenticated">
+          <button class="action-btn auth" (click)="showLogin()">
+            <i class="fas fa-sign-in-alt"></i> Đăng nhập
+          </button>
+        </div>
+        <div class="user-section" *ngIf="isAuthenticated">
+          <div class="user-info">
+            <i class="fas fa-user-circle"></i>
+            <span>{{ currentUser?.fullName || currentUser?.username }}</span>
+          </div>
+          <button class="action-btn secondary" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+          </button>
+        </div>
+        <button class="action-btn primary" (click)="exportData()" [disabled]="loading || isExporting">
+          <i class="fas" [class.fa-download]="!isExporting" [class.fa-spinner]="isExporting" [class.fa-spin]="isExporting"></i> 
+          {{ isExporting ? 'Đang xuất...' : 'Xuất báo cáo' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-section">
+    <div class="kpi-grid">
+      <div class="card kpi-card" *ngFor="let kpi of kpiData">
+        <div class="icon-box" [ngClass]="{
+          'blue': kpi.icon.includes('users'),
+          'green': kpi.icon.includes('globe'),
+          'purple': kpi.icon.includes('coins')
+        }">
+          <i [class]="kpi.icon"></i>
+        </div>
+        <div class="kpi-info">
+          <div class="kpi-label">{{ kpi.label }}</div>
+          <div class="kpi-value">{{ kpi.value }}</div>
+          <div class="kpi-change">{{ kpi.change }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content-grid">
+    <app-premium-card title="Top Điểm Đến Phổ Biến" subtitle="Xếp hạng lượt khách năm {{ year }}" additionalClasses="ranking-card">
+      <div class="ranking-list">
+        <div class="ranking-item" *ngFor="let p of topProvinces; let i = index">
+          <div class="rank-badge" [ngClass]="{'rank-1': i === 0, 'rank-2': i === 1, 'rank-3': i === 2}">{{ i + 1 }}</div>
+          <div class="province-info">
+            <div class="province-header">
+              <span class="province-name">{{ p.province }}</span>
+              <span class="visitor-count">{{ p.visitors | number }}</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="getProgressWidth(p.visitors, topProvinces[0]?.visitors || 1)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ranking-empty" *ngIf="topProvinces.length === 0 && !loading">
+          <p>Không có dữ liệu</p>
+        </div>
+      </div>
+    </app-premium-card>
+
+    <app-premium-card title="Thống Kê Vùng" subtitle="Phân bổ thị phần" additionalClasses="region-card">
+      <div class="region-grid">
+        <div class="region-item" *ngFor="let r of regionStats">
+          <div class="region-header">
+            <h4 class="region-name">{{ r.region }}</h4>
+            <div class="region-value">{{ r.totalVisitors | number }}</div>
+          </div>
+          <div class="region-progress">
+            <div class="region-fill" [style.width.%]="r.percentage"></div>
+          </div>
+          <div class="region-details">
+            <span>{{ r.provinceCount }} tỉnh</span>
+            <span>{{ r.percentage | number:'1.1-1' }}%</span>
+          </div>
+        </div>
+      </div>
+    </app-premium-card>
+
+    <app-premium-card title="Thị Phần Theo Vùng" additionalClasses="chart-card">
+      <app-chart 
+        *ngIf="regionChartData" 
+        chartType="doughnut" 
+        [chartData]="regionChartData" 
+        [loading]="loading" 
+        [height]="250">
+      </app-chart>
+    </app-premium-card>
+  </div>
+
+  <div class="full-width-section">
+    <app-premium-card 
+      title="Phân Tích Thị Trường Khách Quốc Tế" 
+      subtitle="Xu hướng khách Hàn Quốc, Trung Quốc, Âu Mỹ... (2019 - 2024)"
+      additionalClasses="trend-card"
+    >
+      <app-chart
+        *ngIf="trendChartData"
+        chartType="bar"
+        [chartData]="trendChartData"
+        [loading]="loading"
+        [height]="350"
+      ></app-chart>
+      
+      <div *ngIf="!trendChartData && !loading" class="no-data">
+        Chưa có dữ liệu phân tích
+      </div>
+    </app-premium-card>
+
+    <div class="card advice-card">
+      <div class="card-header">
+        <h3>Góc Tư Vấn Doanh Nghiệp & Startup</h3>
+        <span>Dựa trên dữ liệu thực tế năm {{ year }}</span>
+      </div>
+      <div class="card-body">
+        <div class="advice-grid">
+          <div class="advice-item" *ngFor="let insight of businessInsights">
+            <div class="advice-location">
+              <i class="fas fa-map-marker-alt"></i> {{ insight.province }}
+            </div>
+            <div class="advice-content">
+              <div class="market-tag">{{ insight.market }}</div>
+              <p class="trend-text"><strong>Xu hướng:</strong> {{ insight.trend }}</p>
+              <p class="advice-text"><strong>Lời khuyên:</strong> {{ insight.advice }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-widget-container">
+    <button class="chat-toggle-btn" (click)="toggleChat()">
+      <i class="fas" [ngClass]="showChat ? 'fa-times' : 'fa-comment-dots'"></i>
+    </button>
+
+    <div class="chat-window" [class.open]="showChat">
+      <div class="chat-header-widget">
+        <div class="chat-title">
+          <i class="fas fa-robot"></i> VietTour AI
+        </div>
+        <span class="status-dot"></span>
+      </div>
+
+      <div class="chat-body" #chatScroll>
+        <div class="message ai" *ngIf="messages.length === 0">
+          <div class="bubble">Xin chào! Tôi có thể giúp gì cho bạn về số liệu du lịch?</div>
+        </div>
+
+        <div *ngFor="let msg of messages" 
+             class="message" 
+             [ngClass]="{'user': msg.role === 'User' || msg.role === 'user', 'ai': msg.role !== 'User' && msg.role !== 'user'}">
+          
+          <div class="bubble" [innerHTML]="msg.content | safeHtml"></div>
+        </div>
+
+        <div class="message ai" *ngIf="isChatLoading">
+          <div class="bubble typing">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-wrapper">
+        <input 
+          type="text" 
+          [(ngModel)]="userInput" 
+          (keyup.enter)="sendMessage()" 
+          placeholder="Hỏi về dữ liệu..."
+          [disabled]="isChatLoading"
+        >
+        <button (click)="sendMessage()" [disabled]="!userInput.trim() || isChatLoading">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-login-modal 
+    *ngIf="showLoginModal"
+    (loginSuccess)="onLoginSuccess()"
+    (closeLogin)="hideLogin()"
+  ></app-login-modal>
+
+</div>

@@ -1,0 +1,120 @@
+<div class="login-overlay" (click)="closeModal()">
+  <div class="login-modal" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <button class="close-btn" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="brand-logo">
+        <i class="fas fa-layer-group"></i> VIETTOUR
+      </div>
+      <div class="brand-subtitle">
+        Analytics Platform System
+      </div>
+    </div>
+
+    <div class="auth-tabs">
+      <button (click)="switchMode('login')" [class.active]="mode === 'login'">
+        Đăng nhập
+      </button>
+      <button (click)="switchMode('register')" [class.active]="mode === 'register'">
+        Đăng ký
+      </button>
+    </div>
+
+    <form *ngIf="mode === 'login'" (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="form-group">
+        <label>Tên đăng nhập</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user icon-left"></i>
+          <input type="text" class="form-control" 
+                 [(ngModel)]="credentials.username" name="username" 
+                 placeholder="Nhập ID tài khoản" required [disabled]="isLoading">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock icon-left"></i>
+          <input [type]="showPassword ? 'text' : 'password'" class="form-control" 
+                 [(ngModel)]="credentials.password" name="password" 
+                 placeholder="Nhập mật khẩu" required [disabled]="isLoading">
+          <button type="button" class="toggle-password" (click)="togglePassword()">
+            <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="message-box error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-triangle"></i> {{ errorMessage }}
+      </div>
+      <div class="message-box success" *ngIf="successMessage">
+        <i class="fas fa-check-circle"></i> {{ successMessage }}
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="!loginForm.valid || isLoading">
+        <span *ngIf="!isLoading">Truy cập Dashboard</span>
+        <span *ngIf="isLoading"><i class="fas fa-circle-notch fa-spin"></i> Đang xử lý...</span>
+      </button>
+    </form>
+
+    <form *ngIf="mode === 'register'" (ngSubmit)="onRegister()" #registerForm="ngForm">
+      <div class="form-group">
+        <label>Họ và tên</label>
+        <div class="input-wrapper">
+          <i class="fas fa-id-card icon-left"></i>
+          <input type="text" class="form-control" 
+                 [(ngModel)]="regCredentials.fullName" name="fullName" 
+                 placeholder="Họ tên hiển thị" required [disabled]="isLoading">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope icon-left"></i>
+          <input type="email" class="form-control" 
+                 [(ngModel)]="regCredentials.email" name="email" 
+                 placeholder="Địa chỉ email" required [disabled]="isLoading">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tên đăng nhập</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user icon-left"></i>
+          <input type="text" class="form-control" 
+                 [(ngModel)]="regCredentials.username" name="regUsername" 
+                 placeholder="Tạo ID đăng nhập" required [disabled]="isLoading">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <div class="input-wrapper">
+          <i class="fas fa-key icon-left"></i>
+          <input [type]="showPassword ? 'text' : 'password'" class="form-control" 
+                 [(ngModel)]="regCredentials.password" name="regPassword" 
+                 placeholder="Tạo mật khẩu" required [disabled]="isLoading">
+          <button type="button" class="toggle-password" (click)="togglePassword()">
+            <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="message-box error" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-triangle"></i> {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="!registerForm.valid || isLoading">
+        <span *ngIf="!isLoading">Đăng ký thành viên</span>
+        <span *ngIf="isLoading"><i class="fas fa-circle-notch fa-spin"></i> Đang tạo...</span>
+      </button>
+    </form>
+
+    <div class="modal-footer">
+      © 2026 VietTour Analytics. All rights reserved.
+    </div>
+  </div>
+</div>

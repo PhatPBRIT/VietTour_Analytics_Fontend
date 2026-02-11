@@ -1,0 +1,368 @@
+.forecast-page {
+  padding: 24px;
+  background-color: #f1f5f9;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #000000; 
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.header-content h2 {
+  margin: 0;
+  color: #000000; 
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.5px;
+}
+
+.header-content h2 i {
+  color: #2563eb;
+}
+
+.header-content p {
+  margin: 8px 0 0;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.control-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: #000000; 
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.select-wrapper {
+  position: relative;
+  width: 220px;
+}
+
+.select-wrapper select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  appearance: none;
+  font-weight: 700;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.select-wrapper select:focus {
+  border-color: #3b82f6;
+  background: white;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.select-wrapper i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #475569;
+  pointer-events: none;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.insight-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-left: 6px solid #2563eb;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.insight-card .card-header {
+  background: #f1f5f9;
+  padding: 16px 24px;
+  color: #1e3a8a;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.insight-card .card-body {
+  padding: 24px;
+  color: #000000 !important;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+.insight-card .card-body p {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+.insight-card strong {
+  color: #1e40af;
+  font-weight: 900;
+}
+
+.recommendation {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #eff6ff;
+  border-radius: 8px;
+  color: #1e3a8a;
+  font-weight: 700;
+  border: 1px dashed #60a5fa;
+}
+
+.table-container {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.table-container h3 {
+  margin: 0 0 20px;
+  font-size: 1.2rem;
+  color: #000000;
+  font-weight: 800;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.modern-table th {
+  text-align: left;
+  padding: 16px;
+  background-color: #f8fafc;
+  color: #334155;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.modern-table td {
+  padding: 20px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #000000;
+  vertical-align: middle;
+  font-weight: 500;
+}
+
+.modern-table .year-cell {
+  font-weight: 800;
+  color: #000000;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+}
+
+.modern-table .value-cell {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Roboto Mono', monospace;
+  font-weight: 800;
+  color: #000000;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+.growth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #dcfce7;
+  color: #14532d;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.base-badge {
+  padding: 6px 12px;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card h3 {
+  margin: 0 0 24px;
+  color: #000000;
+  font-weight: 800;
+}
+
+.loading-state,
+.error-state {
+  text-align: center;
+  padding: 60px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.spinner {
+  border: 4px solid #f1f5f9;
+  border-top: 4px solid #2563eb;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error-state {
+  color: #991b1b;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.error-state i {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  opacity: 1;
+}
+
+.error-state p {
+  font-weight: 600;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-content {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #14532d;
+}
+
+::ng-deep .ai-content ul {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding-left: 20px;
+}
+
+::ng-deep .ai-content li {
+  margin-bottom: 8px;
+  list-style-type: disc;
+}
+
+::ng-deep .ai-content b, 
+::ng-deep .ai-content strong {
+  font-weight: 800;
+  color: #052e16;
+}
+
+.login-request-box {
+  text-align: center;
+  padding: 40px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+
+.lock-icon {
+  font-size: 40px;
+  color: #94a3b8;
+  margin-bottom: 15px;
+}
+
+.login-request-box h3 {
+  color: #334155;
+  margin-bottom: 10px;
+}
+
+.login-request-box p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.btn-login {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-login:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
